@@ -35,16 +35,16 @@ function phpget() {
     }else{
    
     }
-    
+
     
     }
   };
- xhttp.open("GET", "../../fundwatch_backend/mailer/php/notif.php", true);
+ xhttp.open("GET", "../notif_php.php", true);
 xhttp.send();
  
 }
 
- setInterval(phpget, 2500);
+ setInterval(phpget, 3500);
 
 
 const App = () => {
