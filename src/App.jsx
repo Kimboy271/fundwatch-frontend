@@ -33,18 +33,18 @@ function phpget() {
     if(result!=null){
        toast(result);
     }else{
-   
+     
     }
 
     
     }
   };
- xhttp.open("GET", "../notif_php.php", true);
+ xhttp.open("GET", "../test.txt", true);
 xhttp.send();
  
 }
 
- setInterval(phpget, 3500);
+ setInterval(phpget, 1000);
 
 
 const App = () => {
