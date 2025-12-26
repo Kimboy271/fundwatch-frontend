@@ -23,8 +23,11 @@ import toast, { Toaster } from 'react-hot-toast';
 
 // dito yung email notif every 1 second //
 //php output only needed but cannot process sa ngayun the problem is it this ajax get all the text of those php file
-//the best solution that can be use to metigate this was to get only the returned value of  this php
-function phpget() {
+//the best solution that can be use to metigate this was to get only the returned value of  this 
+
+//new update: cannot use php for now , it will create more complex coding
+
+function getthetext() {
   var xhttp = new XMLHttpRequest();
  
   xhttp.onreadystatechange = function() {
@@ -44,7 +47,7 @@ xhttp.send();
  
 }
 
- setInterval(phpget, 1000);
+ setInterval(getthetext, 1000);
 
 
 const App = () => {
