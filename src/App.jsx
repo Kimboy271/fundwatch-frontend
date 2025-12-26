@@ -1,4 +1,6 @@
 import React from "react";
+
+
 import {
   LayoutDashboard,
   PlusCircle,
@@ -16,7 +18,39 @@ import {
   Clock,
 } from "lucide-react";
 
+import toast, { Toaster } from 'react-hot-toast';
+
+
+// dito yung email notif every 1 second //
+//php output only needed but cannot process sa ngayun the problem is it this ajax get all the text of those php file
+//the best solution that can be use to metigate this was to get only the returned value of  this php
+function phpget() {
+  var xhttp = new XMLHttpRequest();
+ 
+  xhttp.onreadystatechange = function() {
+    if (xhttp.readyState == 4 && xhttp.status == 200) { 
+    const result= xhttp.responseText;
+    if(result!=null){
+       toast(result);
+    }else{
+   
+    }
+    
+    
+    }
+  };
+ xhttp.open("GET", "../../fundwatch_backend/mailer/php/notif.php", true);
+xhttp.send();
+ 
+}
+
+ setInterval(phpget, 2500);
+
+
 const App = () => {
+
+
+
   // Mock Data for the design
   const funds = [
     {
@@ -86,8 +120,17 @@ const App = () => {
   ];
 
   return (
+    
     <div className="flex h-screen bg-slate-50 font-sans text-slate-800">
+       <div>
+     
+      <Toaster
+      position="bottom-right"
+
+      />
+    </div>
       {/* Sidebar */}
+      
       <aside className="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
         <div className="p-6 flex items-center gap-3">
           <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
@@ -121,7 +164,7 @@ const App = () => {
               JD
             </div>
             <div>
-              <p className="text-sm font-medium">John Doe</p>
+              <p className="text-sm font-medium">Kim Adrian </p>
               <p className="text-xs text-slate-400">Finance Officer</p>
             </div>
           </div>
@@ -330,6 +373,10 @@ const App = () => {
       </main>
     </div>
   );
+
+
+   
+ 
 };
 
 // Helper component for Nav Items
@@ -346,5 +393,6 @@ const NavItem = ({ icon, label, active }) => (
     <span className="text-sm font-medium">{label}</span>
   </a>
 );
+
 
 export default App;
