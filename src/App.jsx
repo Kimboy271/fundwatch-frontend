@@ -21,33 +21,46 @@ import {
 import toast, { Toaster } from 'react-hot-toast';
 
 
-// dito yung email notif every 1 second //
-//php output only needed but cannot process sa ngayun the problem is it this ajax get all the text of those php file
-//the best solution that can be use to metigate this was to get only the returned value of  this 
 
-//new update: cannot use php for now , it will create more complex coding
+
+
+
 
 function getthetext() {
-  var xhttp = new XMLHttpRequest();
+ var notif_stat= '200';
+ 
+
+if(notif_stat=='400'){
+ var notification_toast = 'Success complete';
+}else{
+  var notification_toast = 'Failed to Complete';
+ 
+}
+
+
+  const xhttp = new XMLHttpRequest();
  
   xhttp.onreadystatechange = function() {
     if (xhttp.readyState == 4 && xhttp.status == 200) { 
     const result= xhttp.responseText;
+
     if(result!=null){
-       toast(result);
+    toast(notification_toast);
     }else{
-     
+       
     }
 
     
     }
   };
- xhttp.open("GET", "../test.txt", true);
+
+
+ xhttp.open("GET", '../test.txt', true);
 xhttp.send();
  
 }
 
- setInterval(getthetext, 1000);
+
 
 
 const App = () => {
@@ -185,6 +198,11 @@ const App = () => {
             </p>
           </div>
           <div className="flex items-center gap-4">
+
+<button onClick={getthetext}>
+<Bell className="w-5 h-5 text-slate-600" />
+</button>
+
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
               <input
