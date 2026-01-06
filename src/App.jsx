@@ -1,6 +1,10 @@
 import React from "react";
 
-
+import ToasterFunction from './ToasterFunction.jsx';
+import Transactions from './Transactions.jsx';
+import Approval from './Approval';
+import Subtitle from './Subtitle.jsx';
+import Payee from './Payee.jsx';
 import {
   LayoutDashboard,
   PlusCircle,
@@ -18,22 +22,20 @@ import {
   Clock,
 } from "lucide-react";
 
+
+
 import toast, { Toaster } from 'react-hot-toast';
 
 
 
-
-
-
-
-function getthetext() {
+function getthetoast() {
  var notif_stat= '200';
  
 
-if(notif_stat=='400'){
- var notification_toast = 'Success complete';
+if(notif_stat=='200'){
+ var notification_toast =  <NavItem icon={<CheckCircle2 size={20} />} label='Success complete' />;
 }else{
-  var notification_toast = 'Failed to Complete';
+  var notification_toast = <NavItem icon={<Alert size={20} />} label='Failed to Complete' />;
  
 }
 
@@ -59,6 +61,11 @@ if(notif_stat=='400'){
 xhttp.send();
  
 }
+
+
+
+
+
 
 
 
@@ -92,62 +99,32 @@ const App = () => {
     },
   ];
 
-  const transactions = [
-    {
-      date: "Dec 12, 2025",
-      payee: "Kimmy no nawa",
-      fund: "TF-300",
-      amount: 9500.0,
-      status: "Pending",
-      days: 4,
-    },
-    {
-      date: "Dec 12, 2025",
-      payee: "Bins-Mraz",
-      fund: "NCA-003",
-      amount: 4000.0,
-      status: "Pending",
-      days: 4,
-    },
-    {
-      date: "Dec 10, 2025",
-      payee: "Meralco",
-      fund: "GF-101",
-      amount: 7200.0,
-      status: "Approved",
-      days: 3,
-    },
-    {
-      date: "Dec 09, 2025",
-      payee: "Larkin-Yundt",
-      fund: "TF-300",
-      amount: 7550.0,
-      status: "Overdue",
-      days: 8,
-    },
-    {
-      date: "Dec 09, 2025",
-      payee: "Meralco",
-      fund: "GF-101",
-      amount: 50000.0,
-      status: "Pending",
-      days: 7,
-    },
-  ];
-
+  
   return (
-    
+   
     <div className="flex h-screen bg-slate-50 font-sans text-slate-800">
        <div>
      
+  <ToasterFunction />
+
       <Toaster
       position="bottom-right"
 
       />
+
+    
+
+   
     </div>
-      {/* Sidebar */}
-      
-      <aside className="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
+    
+
+    
+   
+      {/* Sidebar Start */}
+   
+
+
+<aside className="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
         <div className="p-6 flex items-center gap-3">
           <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
             <ArrowUpRight className="text-white w-5 h-5" />
@@ -155,7 +132,7 @@ const App = () => {
           <span className="text-xl font-bold tracking-tight">FundWatch</span>
         </div>
 
-        <nav className="flex-1 px-4 space-y-2 mt-4">
+ <nav className="flex-1 px-4 space-y-2 mt-4">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 px-2">
             Management
           </div>
@@ -170,11 +147,19 @@ const App = () => {
             Administration
           </div>
           <NavItem icon={<Wallet size={20} />} label="Fund Sources" />
-          <NavItem icon={<Users size={20} />} label="Payees" />
+   
+     
+  
+     <NavItem icon={<Users size={20} />}  label="Payees"/>
+      <a href='https://React.dev'>Payee</a> 
           <NavItem icon={<Settings size={20} />} label="Settings" />
         </nav>
 
-        <div className="p-4 border-t border-slate-800">
+      
+
+        
+{/*Profile Section Start*/}
+     <div className="p-4 border-t border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-sm font-bold">
               JD
@@ -185,21 +170,22 @@ const App = () => {
             </div>
           </div>
         </div>
+      {/*Profile Section End*/}
       </aside>
+ 
 
+  {/*Sidebar End*/}
       {/* Main Content */}
       <main className="flex-1 overflow-y-auto">
         {/* Header */}
         <header className="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-10">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-800">Overview</h1>
-            <p className="text-sm text-slate-500">
-              December 2025 Financial Monitoring
-            </p>
-          </div>
+
+          {/*Subtitle Area start*/}
+        <Subtitle />
+          {/*Subtitle Area end*/}
           <div className="flex items-center gap-4">
 
-<button onClick={getthetext}>
+<button onClick={getthetoast}>
 <Bell className="w-5 h-5 text-slate-600" />
 </button>
 
@@ -236,8 +222,12 @@ const App = () => {
                 const percentage = (fund.spent / fund.budget) * 100;
                 const remaining = fund.budget - fund.spent;
 
-                return (
-                  <div
+
+             
+
+
+  return (
+             <div
                     key={idx}
                     className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
                   >
@@ -276,120 +266,29 @@ const App = () => {
                     </div>
                   </div>
                 );
+
+
               })}
             </div>
           </section>
 
-          {/* Section: KPI Stats */}
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <p className="text-sm text-slate-500 font-medium mb-1">
-                  Pending Approval
-                </p>
-                <h3 className="text-3xl font-bold text-slate-800">4 Records</h3>
-                <p className="text-xs text-orange-500 mt-2 flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> Requires immediate action
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center border border-orange-100">
-                <FileText className="w-6 h-6 text-orange-500" />
-              </div>
-            </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <p className="text-sm text-slate-500 font-medium mb-1">
-                  Total Approved
-                </p>
-                <h3 className="text-3xl font-bold text-slate-800">1 Record</h3>
-                <p className="text-xs text-emerald-500 mt-2 flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" /> Processed this month
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-100">
-                <CheckCircle2 className="w-6 h-6 text-emerald-500" />
-              </div>
-            </div>
-          </section>
+
+
+
+
+ <Payee />
+
+          {/* Section: KPI Stats Approval*/}
+          <Approval />
+            {/* Section: KPI Stats Approval End*/}
 
           {/* Section: Transactions Table */}
-          <section className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-              <h3 className="font-semibold text-slate-800">
-                Recent Transactions
-              </h3>
-              <button className="text-sm text-emerald-600 font-medium hover:text-emerald-700">
-                View All
-              </button>
-            </div>
+             <Transactions />
+          {/*Section end*/}
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm text-left">
-                <thead className="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-100">
-                  <tr>
-                    <th className="px-6 py-3 font-medium">Date</th>
-                    <th className="px-6 py-3 font-medium">Reference</th>
-                    <th className="px-6 py-3 font-medium">Payee</th>
-                    <th className="px-6 py-3 font-medium">Fund</th>
-                    <th className="px-6 py-3 font-medium text-right">
-                      Net Amount
-                    </th>
-                    <th className="px-6 py-3 font-medium text-center">
-                      Status
-                    </th>
-                    <th className="px-6 py-3 font-medium text-center">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {transactions.map((tr, i) => (
-                    <tr key={i} className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 text-slate-600">{tr.date}</td>
-                      <td className="px-6 py-4 text-slate-400">---</td>
-                      <td className="px-6 py-4 font-medium text-slate-800">
-                        {tr.payee}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className="px-2 py-1 bg-slate-100 text-slate-600 rounded text-xs font-semibold border border-slate-200">
-                          {tr.fund}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-right font-bold text-slate-800">
-                        ₱
-                        {tr.amount.toLocaleString(undefined, {
-                          minimumFractionDigits: 2,
-                        })}
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex justify-center">
-                          {tr.status === "Approved" ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
-                              <CheckCircle2 className="w-3 h-3" /> Approved
-                            </span>
-                          ) : tr.status === "Overdue" ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 border border-red-200">
-                              <AlertCircle className="w-3 h-3" /> {tr.days} Days
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 border border-orange-200">
-                              <Clock className="w-3 h-3" /> {tr.days} Days
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 text-center">
-                        <button className="text-slate-400 hover:text-emerald-600 font-medium text-xs border border-slate-200 hover:border-emerald-500 px-3 py-1 rounded transition-all">
-                          View
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+{/*Form Test */}
+
         </div>
       </main>
     </div>
@@ -397,7 +296,6 @@ const App = () => {
 
 
    
- 
 };
 
 // Helper component for Nav Items
